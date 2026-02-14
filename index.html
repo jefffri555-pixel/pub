@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday & Surprise! ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="overflow-hidden">
+
+    <!-- Welcome Overlay (Click Gate for Audio) -->
+    <div id="welcome-overlay"
+        class="fixed inset-0 z-[100] bg-[#800020] flex flex-col items-center justify-center transition-opacity duration-1000 cursor-pointer text-center p-4">
+        <div class="animate-bounce mb-4 text-6xl">💌</div>
+        <h1 class="text-5xl md:text-7xl font-cursive text-[#D4AF37] mb-6 drop-shadow-lg">A Special Surprise
+        </h1>
+        <p
+            class="text-[#F5E6CC] text-xl md:text-2xl font-light tracking-wider border border-[#D4AF37] py-2 px-8 rounded-full hover:bg-[#D4AF37] hover:text-[#800020] transition-colors">
+            Tap to Open
+        </p>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" autoplay loop>
+        <source src="oursong.mp3.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Music Toggle -->
+    <button id="music-toggle" onclick="toggleMusic()"
+        class="fixed top-5 right-5 z-50 glass-panel p-3 rounded-full text-[#D4AF37] hover:scale-110 transition-transform border border-[#D4AF37]/30">
+        <span class="text-xl">🎵</span>
+    </button>
+
+    <!-- STAGE 1: Birthday Intro -->
+    <section id="intro" class="full-screen visible">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-xl text-center relative max-h-[90vh] overflow-y-auto">
+            <div
+                class="absolute -top-10 -left-10 w-40 h-40 bg-[#D4AF37] rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-blob">
+            </div>
+
+            <img src="./images/download (4).jpg" alt="Cake" class="h-32 mx-auto mb-6 drop-shadow-xl">
+
+            <h1 class="text-5xl md:text-6xl font-cursive text-[#D4AF37] mb-4 drop-shadow-lg">Happy Birthday Jwalin!</h1>
+            <p class="text-[#F5E6CC] text-lg md:text-xl mb-8 leading-relaxed font-light">
+                You’re honestly one of my favorite people in the world, and I feel so lucky to have you in my life. Just
+                know you're always the highlight of my day whenever we talk. Have the best birthday! ✨
+            </p>
+
+            <button onclick="nextStage()" class="btn-primary py-3 px-8 rounded-full text-xl font-semibold shadow-lg">
+                See Your Surprise 🎁
+            </button>
+        </div>
+    </section>
+
+    <!-- STAGE 2: Gallery & Message -->
+    <section id="gallery" class="full-screen hidden">
+        <div
+            class="glass-panel p-6 rounded-3xl w-full max-w-4xl flex flex-col md:flex-row items-center gap-8 relative max-h-[90vh] overflow-y-auto">
+
+            <!-- Photo Grid (Now a Stack) -->
+            <div id="photo-stack"
+                class="w-full md:w-1/2 flex justify-center items-center relative h-[400px] cursor-pointer"
+                onclick="nextPhoto()">
+                <!-- Photos are stacked using absolute positioning. z-index determines order (highest is on top) -->
+
+                <div class="polaroid absolute transition-all duration-500 z-50 transform rotate-[-2deg]" id="p1">
+                    <img src="./photos/jwal 1.jpg" alt="Memory 1">
+                </div>
+                <div class="polaroid absolute transition-all duration-500 z-40 transform rotate-[3deg]" id="p2">
+                    <img src="./photos/jwal 2.png" alt="Memory 2">
+                </div>
+                <div class="polaroid absolute transition-all duration-500 z-30 transform rotate-[-1deg]" id="p3">
+                    <img src="./photos/jwal 3.png" alt="Memory 3">
+                </div>
+                <div class="polaroid absolute transition-all duration-500 z-20 transform rotate-[2deg]" id="p4">
+                    <img src="./photos/jwal 4.png" alt="Memory 4">
+                </div>
+                <div class="polaroid absolute transition-all duration-500 z-10 transform rotate-[-3deg]" id="p5">
+                    <img src="./photos/jwal 5.png" alt="Memory 5">
+                </div>
+
+                <!-- Hint -->
+                <div class="absolute -bottom-10 text-[#F5E6CC] text-sm text-center w-full animate-pulse">
+                    (Click photos to see next 📸)
+                </div>
+            </div>
+
+            <!-- Message Area -->
+            <div class="w-full md:w-1/2 text-left p-4">
+                <h2 class="text-3xl font-cursive text-[#D4AF37] mb-6">A Message for You...</h2>
+                <div
+                    class="prose text-[#F5E6CC] font-light text-lg leading-relaxed max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    <p class="mb-4">
+                        "Enaku ipo ithu solalama nu therila, but when I saw you for the first time, I was like 'Nalla
+                        irukalae... iva namma kitta epadi pesuva?' nu thaan nenaichen. But everything changed on April
+                        11—that’s the day we actually started talking. Last birthday-ku wish pannen, but athu count-la
+                        varuma nu therila .
+
+                        From that day, unkitta pesura apo etho romba naal therinja oruthar kitta pesura feel thaan
+                        irunthuchu. Unnoda behavior ellamae enna admire panna vachuthu. Most importantly, unkitta pesura
+                        apo oru calmness kedaikum, athu oru nalla feeling. Ipo varaikkum enna maari oru loosu kitta pesi
+                        manage pandra la, athuku periya thanks!
+
+                        Happy Birthday, Alagii!! More love to you 🫶"
+                    </p>
+                    <p class="mb-4 hidden md:block">
+                        I wanted to make something special for you to show you just how much you mean to me.
+                        You are not just my girlfriend, you are my best friend.
+                    </p>
+                    <p class="font-hand text-[#D4AF37] text-xl mt-4 text-right">
+                        - Forever Your Rashi
+                    </p>
+                </div>
+
+                <button onclick="nextStage()" class="mt-8 w-full btn-primary py-3 rounded-full text-lg font-bold">
+                    One more question... ➡️
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAGE 3: Valentine Proposal -->
+    <section id="valentine" class="full-screen hidden">
+        <div
+            class="glass-panel p-8 md:p-12 rounded-3xl max-w-3xl w-full text-center relative max-h-[90vh] overflow-auto">
+            <img src="./images/lily & lo.jpg" class="h-32 mx-auto mb-4 drop-shadow-2xl" alt="Cute Bear">
+
+            <h1 class="text-2xl md:text-4xl font-cursive text-[#D4AF37] mb-6 leading-relaxed">I’m not a fan of leaving
+                things to chance,
+                so I’m pre-booking my life with you right now. Can we agree that in five years, the 'reservation' turns
+                into a wedding?</h1>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 min-h-[100px]">
+                <button id="yes-btn" onclick="handleYes()" class="btn-royal-yes py-4 px-12 rounded-full text-2xl z-20">
+                    <span id="yes-text">YES!❤️</span>
+                </button>
+
+                <button id="no-btn" onclick="handleNo()" class="btn-royal-no py-2 px-8 rounded-full text-lg z-10">
+                    No
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAGE 4: Celebration -->
+    <section id="celebration" class="full-screen hidden">
+        <div class="text-center z-10 max-w-3xl mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-cursive text-[#D4AF37] mb-8 drop-shadow-xl tracking-wide">
+                Ahh Vaazthukal Vaazthukal 😂🫶❤️
+            </h1>
+
+            <div
+                class="glass-panel p-8 rounded-3xl mb-8 border border-[#D4AF37]/40 shadow-2xl relative overflow-hidden group">
+                <!-- Subtle shimmer effect for royal feel -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-[#D4AF37]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                </div>
+
+                <p class="text-2xl md:text-3xl font-cursive text-[#F5E6CC] leading-relaxed">
+                    "Ipo Apadiyae right side la paru ! if Right Side la ethum illana call Pannu enaku !!"
+                </p>
+                <div class="mt-6 w-24 h-1 bg-[#D4AF37] mx-auto rounded-full opacity-70"></div>
+                <p class="text-3xl md:text-4xl font-cursive text-[#D4AF37] mt-4 font-bold">
+                    More Love Jwal Uhh❤️
+                </p>
+            </div>
+
+            <div class="glass-panel p-4 inline-block rounded-2xl animate-float">
+                <img src="./images/marry me.jpg" class="h-48 mx-auto rounded-lg shadow-inner">
+            </div>
+            <br>
+            <button onclick="location.reload()"
+                class="mt-10 text-[#D4AF37] hover:text-[#ffd700] underline font-cursive text-xl tracking-wider">
+                Watch again
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

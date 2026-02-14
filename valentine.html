@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@400;600&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #800020 0%, #800020 100%);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: #800020(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 135, 0.15);
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: #800020(255, 50, 80, 0.4);
+            animation: float-up 10s linear infinite;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .bounce-gentle {
+            animation: bounce-gentle 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce-gentle {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .hidden-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center h-screen relative selection:bg-pink-200 selection:text-pink-700">
+
+    <!-- Audio Player (Hidden Default) -->
+    <audio id="music-player" loop>
+        <!-- User needs to place a file named 'song.mp3' in the same folder, or update this src -->
+        <source src="song.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Button -->
+    <button id="music-toggle" onclick="toggleMusic()"
+        class="fixed top-6 right-6 z-50 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg border border-pink-200 text-pink-500 hover:scale-110 transition-transform duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-music">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+        </svg>
+    </button>
+    <div id="music-hint"
+        class="fixed top-8 right-20 z-40 bg-white/90 px-3 py-1 rounded-lg text-xs text-pink-500 shadow animate-pulse">
+        Click to play music 🎵
+    </div>
+
+    <!-- Background Hearts Container -->
+    <div id="hearts-bg-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Main Content Card -->
+    <div id="card"
+        class="glass rounded-3xl p-8 md:p-12 max-w-md w-full mx-4 text-center z-10 relative transition-all duration-700 transform hover:shadow-2xl">
+
+        <!-- Question View -->
+        <div id="question-view" class="transition-all duration-500">
+            <div class="mb-8 relative inline-block">
+                <div class="absolute inset-0 bg-pink-300 blur-2xl opacity-20 rounded-full scale-150"></div>
+                <img src="./images/bear.png" alt="Cute Bear"
+                    class="h-36 mx-auto relative z-10 drop-shadow-lg bounce-gentle">
+            </div>
+
+            <h1 class="text-4xl md:text-5xl cursive text-rose-500 mb-4 leading-tight">Will you be my<br>Valentine?</h1>
+
+            <p class="text-gray-600 mb-10 text-lg font-light leading-relaxed px-4">
+                I've been waiting for the right moment to ask... <br>
+                <span class="font-semibold text-rose-400">Please say yes! 🥺</span>
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 min-h-[80px]">
+                <button onclick="acceptValentine()"
+                    class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-rose-500/30 transform transition-all duration-300 hover:scale-110 hover:-translate-y-1 active:scale-95 text-lg w-full md:w-auto">
+                    YES, Absolutely! 💖
+                </button>
+
+                <button id="no-btn" onmouseover="dodgeNo()" onclick="dodgeNo()"
+                    class="bg-white hover:bg-gray-50 text-gray-500 border border-gray-200 px-6 py-3 rounded-full font-medium shadow-sm transition-all duration-300 absolute md:static w-auto text-sm md:text-base">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <!-- Success View -->
+        <div id="success-view" class="hidden-section flex flex-col items-center">
+            <h2 class="text-4xl cursive text-rose-600 mb-4 animate-bounce">YAYYY! 🥰</h2>
+            <p class="text-gray-600 mb-6 text-lg">Best decision ever! I love you! ❤️</p>
+
+            <div class="grid grid-cols-2 gap-3 w-full mb-6 max-h-60 overflow-hidden rounded-xl">
+                <img src="./images/bear.png" class="w-full h-32 object-contain bg-pink-50 rounded-lg">
+                <img src="./images/balloons.png" class="w-full h-32 object-contain bg-pink-50 rounded-lg">
+                <img src="./images/cake.png" class="col-span-2 w-full h-32 object-contain bg-pink-50 rounded-lg">
+            </div>
+
+            <p class="text-sm text-rose-400 opacity-80 mt-2">See you soon!</p>
+
+            <a href="index.html" class="mt-6 text-gray-400 hover:text-rose-400 text-sm underline transition-colors">
+                Back to start
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- Music Control ---
+        const audio = document.getElementById('music-player');
+
+        function toggleMusic() {
+            const hint = document.getElementById('music-hint');
+            if (hint) hint.style.display = 'none'; // Hide hint once interacted
+
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio play failed:", e));
+                document.getElementById('music-toggle').innerHTML = '⏸️'; // Pause icon
+            } else {
+                audio.pause();
+                document.getElementById('music-toggle').innerHTML = '🎵'; // Music icon
+            }
+        }
+
+        // --- Visual Effects ---
+        function createBackgroundHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = Math.random() < 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.getElementById('hearts-bg-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createBackgroundHeart, 500);
+
+        // --- Interaction Logic ---
+        let noBtn = document.getElementById('no-btn');
+        let card = document.getElementById('card');
+
+        function dodgeNo() {
+            // Get boundaries of the viewport
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '100'; // Ensure it stays on top
+        }
+
+        function acceptValentine() {
+            // Unmute/Play music if not already playing
+            if (audio.paused) toggleMusic();
+
+            const questionView = document.getElementById('question-view');
+            const successView = document.getElementById('success-view');
+
+            // Fade out question
+            questionView.style.opacity = '0';
+            questionView.style.transform = 'scale(0.9)';
+
+            setTimeout(() => {
+                questionView.style.display = 'none';
+                successView.style.display = 'flex';
+
+                // Trigger reflow
+                void successView.offsetWidth;
+
+                // Fade in success
+                successView.style.opacity = '1';
+
+                launchConfetti();
+
+            }, 500);
+        }
+
+        function launchConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = '50%';
+                    confetti.style.top = '50%';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = ['#ff0', '#f0f', '#0ff', '#f00'][Math.floor(Math.random() * 4)];
+                    confetti.style.zIndex = '999';
+
+                    // Random velocity
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 200 + 100;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+
+                    confetti.animate([
+                        { transform: 'translate(0,0)', opacity: 1 },
+                        { transform: `translate(${tx}px, ${ty}px)`, opacity: 0 }
+                    ], {
+                        duration: 1000 + Math.random() * 1000,
+                        easing: 'ease-out'
+                    }).onfinish = () => confetti.remove();
+
+                    document.body.appendChild(confetti);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+
+</html>
